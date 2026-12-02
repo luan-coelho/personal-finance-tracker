@@ -307,6 +307,11 @@ export function FormsSection() {
             <FieldDescription>Valor digitado: {amount || 'vazio'}</FieldDescription>
           </Field>
           <Field>
+            <FieldLabel htmlFor="demo-currency-calculator">Com calculadora</FieldLabel>
+            <CurrencyInput id="demo-currency-calculator" value={amount} onChange={setAmount} calculator />
+            <FieldDescription>O botão abre a calculadora; "Usar valor" grava o resultado.</FieldDescription>
+          </Field>
+          <Field>
             <FieldLabel htmlFor="demo-currency-empty">Vazio</FieldLabel>
             <CurrencyInput id="demo-currency-empty" value="" onChange={() => {}} />
           </Field>

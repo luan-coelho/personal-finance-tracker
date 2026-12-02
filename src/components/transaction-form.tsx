@@ -292,6 +292,7 @@ export function TransactionForm({
                       onBlur={field.onBlur}
                       onChange={handleAmountChange}
                       disabled={isLoading}
+                      calculator
                       className="max-lg:text-xl max-lg:font-semibold"
                     />
                   </FormControl>
@@ -348,7 +349,8 @@ export function TransactionForm({
                           if (visibleCategories.length === 1) field.onChange(visibleCategories[0])
                         }}
                         disabled={isLoading}
-                        className="sm:max-w-80"
+                        // Busca em cápsula, como a FilterBarSearch do Radar
+                        className="rounded-full sm:max-w-80"
                         action={
                           categorySearch ? (
                             <IconButton
