@@ -55,7 +55,9 @@ Sem essa variável, em `pnpm dev` as imagens vão para `.planner-uploads/` (igno
 curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/planner-digest
 ```
 
-Testes da lógica de datas e repetição:
+**Rotina.** Em Planner → Rotina ficam os horários de cada dia da semana; a tela Hoje mostra o item atual e os próximos. É só consulta: nada é marcado como feito. Cada pessoa tem uma rotina por espaço, privada por padrão; compartilhada, os membros veem, mas só o dono altera. A migration `0004_add_planner_routines` cria as tabelas `planner_routines` e `planner_routine_items`: rode `pnpm db:migrate` antes do deploy.
+
+Testes da lógica de datas, repetição e rotina:
 
 ```bash
 TZ=America/Sao_Paulo pnpm exec tsx --test src/lib/planner/*.test.ts

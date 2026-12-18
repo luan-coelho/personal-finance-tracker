@@ -98,6 +98,11 @@ export function canEditItem(context: PlannerContext, item: PlannerItem) {
   return item.visibility === 'private' ? item.createdBy === context.userId : context.role !== 'viewer'
 }
 
+/** Rotina compartilhada é só para ver: nem editores do espaço alteram a rotina de outra pessoa. */
+export function canEditRoutine(context: PlannerContext, routine: PlannerItem) {
+  return canViewItem(context, routine) && routine.createdBy === context.userId
+}
+
 /** Visualizador só cria itens privados (só dele); compartilhar exige ser dono ou editor. */
 export function canCreateWithVisibility(context: PlannerContext, visibility: PlannerVisibility) {
   return visibility === 'private' || context.role !== 'viewer'

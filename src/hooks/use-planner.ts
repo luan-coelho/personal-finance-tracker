@@ -15,6 +15,14 @@ import type {
   UpdatePlannerNoteValues,
 } from '@/app/db/schemas/planner-note-schema'
 import type {
+  CopyPlannerRoutineDayValues,
+  CreatePlannerRoutineItemValues,
+  PlannerRoutine,
+  PlannerRoutineItem,
+  UpdatePlannerRoutineItemValues,
+  UpdatePlannerRoutineValues,
+} from '@/app/db/schemas/planner-routine-schema'
+import type {
   CreatePlannerTaskValues,
   PlannerTask,
   UpdatePlannerTaskValues,
@@ -35,6 +43,8 @@ export type PlannerFolderItem = WithCanEdit<PlannerFolder>
 export type PlannerNoteItem = WithCanEdit<PlannerNoteSummary>
 export type PlannerNoteDetail = WithCanEdit<PlannerNote>
 export type PlannerTaskItem = WithCanEdit<PlannerTask>
+export type PlannerRoutineEntry = Json<PlannerRoutineItem>
+export type PlannerRoutineView = WithCanEdit<PlannerRoutine> & { ownerName: string; items: PlannerRoutineEntry[] }
 
 /** `null` = "Sem pasta". */
 export type FolderFilter = string | null
@@ -57,6 +67,7 @@ export const plannerKeys = {
   tasksOpen: (spaceId: string) => [...plannerKeys.tasks(spaceId), 'open'] as const,
   tasksByFolder: (spaceId: string, folderId: FolderFilter) =>
     [...plannerKeys.tasks(spaceId), 'folder', folderId ?? 'none'] as const,
+  routines: (spaceId: string) => [...plannerKeys.space(spaceId), 'routines'] as const,
   search: (spaceId: string, query: string) => [...plannerKeys.space(spaceId), 'search', query] as const,
 }
 
@@ -350,6 +361,99 @@ export function useTogglePlannerTask() {
       toast.error(error.message)
     },
     onSettled: (_data, _error, { task }) => invalidateTasks(queryClient, task.spaceId),
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Rotina
+// ---------------------------------------------------------------------------
+
+/** A própria rotina (`canEdit`) primeiro, se já existir, e as compartilhadas no espaço. */
+export function usePlannerRoutines(spaceId: string | null) {
+  return useQuery({
+    queryKey: plannerKeys.routines(spaceId ?? ''),
+    queryFn: () =>
+      requestJson<PlannerRoutineView[]>(
+        withQuery(routes.api.planner.routines, { spaceId: spaceId as string }),
+        undefined,
+        'Erro ao buscar a rotina',
+      ),
+    enabled: !!spaceId,
+  })
+}
+
+/** Espera a lista recarregar: o formulário fecha já com a rotina nova na tela. */
+function refreshRoutines(queryClient: QueryClient, spaceId: string) {
+  return queryClient.invalidateQueries({ queryKey: plannerKeys.routines(spaceId) })
+}
+
+export function useUpdatePlannerRoutine() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (data: UpdatePlannerRoutineValues) =>
+      requestJson(routes.api.planner.routines, { method: 'PATCH', body: JSON.stringify(data) }),
+    onSuccess: (_result, { spaceId, visibility }) => {
+      toast.success(visibility === 'shared' ? 'Rotina compartilhada com o espaço' : 'Só você vê a sua rotina')
+      return refreshRoutines(queryClient, spaceId)
+    },
+    onError: handleMutationError,
+  })
+}
+
+export function useCreatePlannerRoutineItem() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (data: CreatePlannerRoutineItemValues) =>
+      requestJson<PlannerRoutineEntry>(routes.api.planner.routineItems, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    onSuccess: (_item, { spaceId }) => refreshRoutines(queryClient, spaceId),
+    onError: handleMutationError,
+  })
+}
+
+export function useUpdatePlannerRoutineItem() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; spaceId: string; data: UpdatePlannerRoutineItemValues }) =>
+      requestJson<PlannerRoutineEntry>(routes.api.planner.routineItemById(id), {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      }),
+    onSuccess: (_item, { spaceId }) => refreshRoutines(queryClient, spaceId),
+    onError: handleMutationError,
+  })
+}
+
+/** Com `onlyWeekday`, tira o item só desse dia. */
+export function useDeletePlannerRoutineItem() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, onlyWeekday }: { id: string; spaceId: string; onlyWeekday?: number }) => {
+      const url = routes.api.planner.routineItemById(id)
+      return requestJson(onlyWeekday === undefined ? url : withQuery(url, { onlyWeekday: String(onlyWeekday) }), {
+        method: 'DELETE',
+      })
+    },
+    onSuccess: (_result, { spaceId }) => {
+      toast.success('Item excluído da rotina')
+      return refreshRoutines(queryClient, spaceId)
+    },
+    onError: handleMutationError,
+  })
+}
+
+export function useCopyPlannerRoutineDay() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (data: CopyPlannerRoutineDayValues) =>
+      requestJson(routes.api.planner.copyRoutineDay, { method: 'POST', body: JSON.stringify(data) }),
+    onSuccess: (_result, { spaceId }) => {
+      toast.success('Dia copiado')
+      return refreshRoutines(queryClient, spaceId)
+    },
+    onError: handleMutationError,
   })
 }
 

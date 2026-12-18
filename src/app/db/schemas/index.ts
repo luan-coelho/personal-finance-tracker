@@ -7,6 +7,7 @@ import { cyclesTable } from './cycle-schema'
 import { plannerAttachmentsTable } from './planner-attachment-schema'
 import { plannerFoldersTable } from './planner-folder-schema'
 import { plannerNotesTable } from './planner-note-schema'
+import { plannerRoutineItemsTable, plannerRoutinesTable } from './planner-routine-schema'
 import { plannerTasksTable } from './planner-task-schema'
 import { pushSubscriptionsTable } from './push-subscription-schema'
 import { reserveMovementsTable } from './reserve-movement-schema'
@@ -26,6 +27,7 @@ export * from './cycle-schema'
 export * from './planner-attachment-schema'
 export * from './planner-folder-schema'
 export * from './planner-note-schema'
+export * from './planner-routine-schema'
 export * from './planner-task-schema'
 export * from './push-subscription-schema'
 export * from './relations'
@@ -46,6 +48,8 @@ export const schema = {
   plannerAttachmentsTable,
   plannerFoldersTable,
   plannerNotesTable,
+  plannerRoutineItemsTable,
+  plannerRoutinesTable,
   plannerTasksTable,
   pushSubscriptionsTable,
   reserveMovementsTable,

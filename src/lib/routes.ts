@@ -67,6 +67,7 @@ export const routes = {
       planner: {
         index: '/admin/planner',
         day: (date: string) => `/admin/planner?date=${date}`,
+        routine: '/admin/planner/routine',
         upcoming: '/admin/planner/upcoming',
         folders: '/admin/planner/folders',
         folder: (id: string) => `/admin/planner/folders/${validateId(id)}`,
@@ -128,6 +129,10 @@ export const routes = {
       tasks: '/api/planner/tasks',
       taskById: (id: string) => `/api/planner/tasks/${validateId(id)}`,
       completeTask: (id: string) => `/api/planner/tasks/${validateId(id)}/complete`,
+      routines: '/api/planner/routines',
+      routineItems: '/api/planner/routines/items',
+      routineItemById: (id: string) => `/api/planner/routines/items/${validateId(id)}`,
+      copyRoutineDay: '/api/planner/routines/copy-day',
       attachments: '/api/planner/attachments',
       search: '/api/planner/search',
     },

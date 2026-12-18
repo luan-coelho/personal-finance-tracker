@@ -9,6 +9,7 @@ import { usePlannerComposer } from '@/components/planner/planner-composer'
 import { PlannerSection } from '@/components/planner/planner-section'
 import { PlannerListSkeleton, PlannerNoSpace } from '@/components/planner/planner-states'
 import { QuickAddTask } from '@/components/planner/quick-add-task'
+import { RoutineTodayCard } from '@/components/planner/routine-today-card'
 import { TaskItem } from '@/components/planner/task-item'
 import { QueryErrorCard } from '@/components/query-error-card'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -152,6 +153,8 @@ function PlannerToday() {
       </PageActions>
 
       <QuickAddTask spaceId={spaceId} doDate={day} placeholder={`Adicionar tarefa para ${dayLabel}`} />
+
+      <RoutineTodayCard key={day} spaceId={spaceId} day={day} />
 
       {tasksQuery.isError && (
         <QueryErrorCard message="Não foi possível carregar as tarefas." onRetry={() => tasksQuery.refetch()} />

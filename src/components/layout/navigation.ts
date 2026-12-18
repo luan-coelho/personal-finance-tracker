@@ -39,6 +39,7 @@ export const navGroups: NavGroup[] = [
     title: 'Planner',
     items: [
       { label: 'Hoje', href: routes.frontend.admin.planner.index, icon: 'sun', exact: true },
+      { label: 'Rotina', href: routes.frontend.admin.planner.routine, icon: 'clock' },
       { label: 'Próximos', href: routes.frontend.admin.planner.upcoming, icon: 'calendar' },
       { label: 'Pastas', href: routes.frontend.admin.planner.folders, icon: 'folder' },
       { label: 'Busca', href: routes.frontend.admin.planner.search, icon: 'search' },
@@ -70,8 +71,10 @@ function groupItems(title: string) {
 /** Destinos da BottomNav dentro do módulo Ciclo. */
 export const cycleNavItems: NavItem[] = groupItems('Ciclo')
 
-/** Destinos da BottomNav dentro do módulo Planner. */
-export const plannerNavItems: NavItem[] = groupItems('Planner')
+/** Destinos da BottomNav dentro do módulo Planner. A Busca fica em "Mais" para a barra não passar de 5. */
+export const plannerNavItems: NavItem[] = groupItems('Planner').filter(
+  item => item.href !== routes.frontend.admin.planner.search,
+)
 
 const allNavItems = navGroups.flatMap(group => group.items)
 

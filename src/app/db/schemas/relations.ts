@@ -7,6 +7,7 @@ import { cyclesTable } from './cycle-schema'
 import { plannerAttachmentsTable } from './planner-attachment-schema'
 import { plannerFoldersTable } from './planner-folder-schema'
 import { plannerNotesTable } from './planner-note-schema'
+import { plannerRoutineItemsTable, plannerRoutinesTable } from './planner-routine-schema'
 import { plannerTasksTable } from './planner-task-schema'
 import { pushSubscriptionsTable } from './push-subscription-schema'
 import { reserveMovementsTable } from './reserve-movement-schema'
@@ -175,5 +176,24 @@ export const plannerAttachmentsRelations = relations(plannerAttachmentsTable, ({
   note: one(plannerNotesTable, {
     fields: [plannerAttachmentsTable.noteId],
     references: [plannerNotesTable.id],
+  }),
+}))
+
+export const plannerRoutinesRelations = relations(plannerRoutinesTable, ({ one, many }) => ({
+  space: one(spacesTable, {
+    fields: [plannerRoutinesTable.spaceId],
+    references: [spacesTable.id],
+  }),
+  creator: one(usersTable, {
+    fields: [plannerRoutinesTable.createdBy],
+    references: [usersTable.id],
+  }),
+  items: many(plannerRoutineItemsTable),
+}))
+
+export const plannerRoutineItemsRelations = relations(plannerRoutineItemsTable, ({ one }) => ({
+  routine: one(plannerRoutinesTable, {
+    fields: [plannerRoutineItemsTable.routineId],
+    references: [plannerRoutinesTable.id],
   }),
 }))
