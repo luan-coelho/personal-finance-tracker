@@ -7,7 +7,7 @@ import { Fragment } from 'react'
 
 import { useSignOut } from '@/components/auth/sign-out-button'
 import { UserAvatar } from '@/components/auth/user-avatar'
-import { isActivePath, navGroups } from '@/components/layout/navigation'
+import { isActiveNavItem, navGroups } from '@/components/layout/navigation'
 import { InstallPrompt } from '@/components/pwa/install-prompt'
 import { IconButton } from '@/components/ui/button'
 import {
@@ -68,7 +68,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                   {group.items.map(item => (
                     <SidebarMenuItem key={item.href}>
-                      <SidebarMenuButton asChild isActive={isActivePath(pathname, item.href)} tooltip={item.label}>
+                      <SidebarMenuButton asChild isActive={isActiveNavItem(pathname, item)} tooltip={item.label}>
                         <Link href={item.href} onClick={closeDrawer}>
                           <Icon name={item.icon} size={20} />
                           <span>{item.label}</span>

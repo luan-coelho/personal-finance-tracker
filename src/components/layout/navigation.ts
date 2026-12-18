@@ -6,6 +6,8 @@ export interface NavItem {
   label: string
   href: string
   icon: IconName
+  /** Ativo só na própria rota (a raiz de um módulo que tem subpáginas na navegação). */
+  exact?: boolean
 }
 
 export interface NavGroup {
@@ -25,6 +27,15 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
+    title: 'Ciclo',
+    items: [
+      { label: 'Hoje', href: routes.frontend.admin.cycle.index, icon: 'calendar-check', exact: true },
+      { label: 'Gráfico', href: routes.frontend.admin.cycle.chart, icon: 'grid' },
+      { label: 'Ciclos', href: routes.frontend.admin.cycle.history, icon: 'history' },
+      { label: 'Ajustes', href: routes.frontend.admin.cycle.settings, icon: 'gear' },
+    ],
+  },
+  {
     title: 'Cadastros',
     items: [
       { label: 'Categorias', href: routes.frontend.admin.categories.index, icon: 'folder-tree' },
@@ -40,13 +51,25 @@ export const navGroups: NavGroup[] = [
   },
 ]
 
-/** Destinos da BottomNav (Radar: 3 a 5); o resto fica em "Mais", que abre o drawer. */
+/** Destinos da BottomNav nas telas de finanças (Radar: 3 a 5); o resto fica em "Mais", que abre o drawer. */
 export const primaryNavItems: NavItem[] = navGroups[0].items
+
+/** Destinos da BottomNav dentro do módulo Ciclo. */
+export const cycleNavItems: NavItem[] = navGroups[1].items
 
 const allNavItems = navGroups.flatMap(group => group.items)
 
-export function isActivePath(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`)
+/** A BottomNav acompanha o módulo: no Ciclo mostra os destinos do Ciclo; no resto, os de finanças. */
+export function getBottomNavItems(pathname: string) {
+  return isActivePath(pathname, routes.frontend.admin.cycle.index) ? cycleNavItems : primaryNavItems
+}
+
+export function isActivePath(pathname: string, href: string, exact = false) {
+  return pathname === href || (!exact && pathname.startsWith(`${href}/`))
+}
+
+export function isActiveNavItem(pathname: string, item: NavItem) {
+  return isActivePath(pathname, item.href, item.exact)
 }
 
 /** Raiz de um módulo (lista), onde a BottomNav aparece; telas internas usam só a AppBar com "voltar". */

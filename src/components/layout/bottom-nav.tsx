@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type * as React from 'react'
 
-import { isActivePath, primaryNavItems } from '@/components/layout/navigation'
+import { getBottomNavItems, isActiveNavItem } from '@/components/layout/navigation'
 import { Icon, type IconName } from '@/components/ui/icon'
 import { useSidebar } from '@/components/ui/sidebar'
 
@@ -37,7 +37,8 @@ function BottomNavItemContent({ icon, label, active }: { icon: IconName; label: 
 export function BottomNav({ className, ...props }: React.ComponentProps<'nav'>) {
   const pathname = usePathname()
   const { openMobile, setOpenMobile } = useSidebar()
-  const inPrimary = primaryNavItems.some(item => isActivePath(pathname, item.href))
+  const items = getBottomNavItems(pathname)
+  const inPrimary = items.some(item => isActiveNavItem(pathname, item))
 
   return (
     <nav
@@ -49,8 +50,8 @@ export function BottomNav({ className, ...props }: React.ComponentProps<'nav'>) 
       )}
       {...props}>
       <ul className="h-bottom-nav m-0 flex list-none items-start px-1 pt-1.5">
-        {primaryNavItems.map(item => {
-          const active = isActivePath(pathname, item.href)
+        {items.map(item => {
+          const active = isActiveNavItem(pathname, item)
           return (
             <li key={item.href} className="flex min-w-0 flex-1">
               <Link

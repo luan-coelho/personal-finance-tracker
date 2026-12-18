@@ -13,7 +13,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
+/*
+ * `.theme-light` repete os tokens claros numa subárvore, mesmo com o tema escuro ativo. Usado na
+ * folha de impressão do ciclo, que é sempre papel branco.
+ */
+:root,
+.theme-light {
   /* Surfaces and text */
   --bg: #fafaf9;
   --fg: #1c1917;

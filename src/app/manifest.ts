@@ -53,6 +53,13 @@ export default function manifest(): MetadataRoute.Manifest {
         icons: [{ src: '/icon-192x192.png', sizes: '192x192' }],
       },
       {
+        name: 'Anotar observação do ciclo',
+        short_name: 'Anotar',
+        // `?new=1` abre o registro do dia (ver `ObservationComposerProvider`).
+        url: '/admin/cycle?new=1',
+        icons: [{ src: '/icon-192x192.png', sizes: '192x192' }],
+      },
+      {
         name: 'Início',
         url: '/admin/home',
         icons: [{ src: '/icon-192x192.png', sizes: '192x192' }],

@@ -56,6 +56,14 @@ export const routes = {
         create: '/admin/budgets/new',
         bySpace: (spaceId: string) => `/admin/budgets?spaceId=${validateId(spaceId)}`,
       },
+      cycle: {
+        index: '/admin/cycle',
+        chart: '/admin/cycle/chart',
+        history: '/admin/cycle/history',
+        settings: '/admin/cycle/settings',
+        about: '/admin/cycle/about',
+        print: (cycleId: string) => `/admin/cycle/${validateId(cycleId)}/print`,
+      },
     },
 
     // Autenticação
@@ -66,6 +74,10 @@ export const routes = {
 
   // Rotas da API (backend)
   api: {
+    pushSubscriptions: {
+      base: '/api/push-subscriptions',
+      test: '/api/push-subscriptions/test',
+    },
     dashboard: '/api/dashboard',
     users: {
       base: '/api/users',
@@ -89,6 +101,13 @@ export const routes = {
       summary: (spaceId: string, month: string) => `/api/budgets/summary?spaceId=${validateId(spaceId)}&month=${month}`,
       categories: (spaceId: string, month: string) =>
         `/api/budgets/categories?spaceId=${validateId(spaceId)}&month=${month}`,
+    },
+    cycle: {
+      chart: '/api/cycle/chart',
+      cycles: '/api/cycle/cycles',
+      cycleById: (id: string) => `/api/cycle/cycles/${validateId(id)}`,
+      observations: '/api/cycle/observations',
+      observationByDate: (date: string) => `/api/cycle/observations/${validateId(date)}`,
     },
   },
 }

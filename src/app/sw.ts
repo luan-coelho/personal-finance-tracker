@@ -130,6 +130,26 @@ const serwist = new Serwist({
 
 serwist.addEventListeners()
 
+// Web Push (lembrete do módulo Ciclo). O payload vem de `src/lib/push/web-push-server.ts`.
+self.addEventListener('push', event => {
+  let payload: { title?: string; body?: string; url?: string; tag?: string } = {}
+  try {
+    payload = event.data?.json() ?? {}
+  } catch {
+    payload = { body: event.data?.text() }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title || 'Finanças Pessoais', {
+      body: payload.body,
+      tag: payload.tag,
+      icon: '/icon-192x192.png',
+      badge: '/icon-192x192.png',
+      data: { url: payload.url || '/admin/home' },
+    }),
+  )
+})
+
 self.addEventListener('notificationclick', event => {
   event.notification.close()
 

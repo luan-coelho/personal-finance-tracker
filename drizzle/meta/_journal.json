@@ -15,6 +15,13 @@
       "when": 1780235969016,
       "tag": "0001_drop_organization_module",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797558881820,
+      "tag": "0002_add_cycle_module",
+      "breakpoints": true
     }
   ]
 }

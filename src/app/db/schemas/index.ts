@@ -1,6 +1,10 @@
 // Re-export for convenience
 import { budgetsTable } from './budget-schema'
 import { categoriesTable } from './category-schema'
+import { cycleChartsTable } from './cycle-chart-schema'
+import { cycleObservationsTable } from './cycle-observation-schema'
+import { cyclesTable } from './cycle-schema'
+import { pushSubscriptionsTable } from './push-subscription-schema'
 import { reserveMovementsTable } from './reserve-movement-schema'
 import { reservesTable } from './reserve-schema'
 import { spaceMembersTable } from './space-member-schema'
@@ -12,6 +16,10 @@ import { usersTable } from './user-schema'
 // Export all schemas and types
 export * from './budget-schema'
 export * from './category-schema'
+export * from './cycle-chart-schema'
+export * from './cycle-observation-schema'
+export * from './cycle-schema'
+export * from './push-subscription-schema'
 export * from './relations'
 export * from './reserve-movement-schema'
 export * from './reserve-schema'
@@ -24,6 +32,10 @@ export * from './user-schema'
 export const schema = {
   budgetsTable,
   categoriesTable,
+  cycleChartsTable,
+  cycleObservationsTable,
+  cyclesTable,
+  pushSubscriptionsTable,
   reserveMovementsTable,
   reservesTable,
   spaceMembersTable,
