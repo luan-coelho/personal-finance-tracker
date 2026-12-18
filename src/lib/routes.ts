@@ -64,6 +64,16 @@ export const routes = {
         about: '/admin/cycle/about',
         print: (cycleId: string) => `/admin/cycle/${validateId(cycleId)}/print`,
       },
+      planner: {
+        index: '/admin/planner',
+        day: (date: string) => `/admin/planner?date=${date}`,
+        upcoming: '/admin/planner/upcoming',
+        folders: '/admin/planner/folders',
+        folder: (id: string) => `/admin/planner/folders/${validateId(id)}`,
+        note: (id: string) => `/admin/planner/notes/${validateId(id)}`,
+        search: '/admin/planner/search',
+        settings: '/admin/planner/settings',
+      },
     },
 
     // Autenticação
@@ -77,6 +87,7 @@ export const routes = {
     pushSubscriptions: {
       base: '/api/push-subscriptions',
       test: '/api/push-subscriptions/test',
+      preferences: '/api/push-subscriptions/preferences',
     },
     dashboard: '/api/dashboard',
     users: {
@@ -108,6 +119,17 @@ export const routes = {
       cycleById: (id: string) => `/api/cycle/cycles/${validateId(id)}`,
       observations: '/api/cycle/observations',
       observationByDate: (date: string) => `/api/cycle/observations/${validateId(date)}`,
+    },
+    planner: {
+      folders: '/api/planner/folders',
+      folderById: (id: string) => `/api/planner/folders/${validateId(id)}`,
+      notes: '/api/planner/notes',
+      noteById: (id: string) => `/api/planner/notes/${validateId(id)}`,
+      tasks: '/api/planner/tasks',
+      taskById: (id: string) => `/api/planner/tasks/${validateId(id)}`,
+      completeTask: (id: string) => `/api/planner/tasks/${validateId(id)}/complete`,
+      attachments: '/api/planner/attachments',
+      search: '/api/planner/search',
     },
   },
 }

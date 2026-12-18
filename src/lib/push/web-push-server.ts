@@ -57,3 +57,17 @@ export const CYCLE_REMINDER_PAYLOAD: PushPayload = {
   url: '/admin/cycle?new=1',
   tag: 'cycle-reminder',
 }
+
+/** Resumo da manhã do Planner. Sem títulos de tarefa: a notificação aparece na tela bloqueada. */
+export function plannerDigestPayload(counts: { today: number; overdue: number }): PushPayload {
+  const parts: string[] = []
+  if (counts.today > 0) parts.push(counts.today === 1 ? '1 para hoje' : `${counts.today} para hoje`)
+  if (counts.overdue > 0) parts.push(counts.overdue === 1 ? '1 atrasada' : `${counts.overdue} atrasadas`)
+
+  return {
+    title: 'Seu dia no Planner',
+    body: `${parts.join(' · ')}. Toque para ver.`,
+    url: '/admin/planner',
+    tag: 'planner-digest',
+  }
+}

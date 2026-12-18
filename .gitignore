@@ -60,3 +60,6 @@ public/swe-worker-*.js
 # editor and local agent config
 .idea/
 .cursor/
+
+# imagens do Planner salvas localmente em desenvolvimento (sem Vercel Blob)
+/.planner-uploads/

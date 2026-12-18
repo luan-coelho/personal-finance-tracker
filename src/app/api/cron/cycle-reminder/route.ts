@@ -1,29 +1,17 @@
-import { timingSafeEqual } from 'node:crypto'
-
 import { type NextRequest, NextResponse } from 'next/server'
 
+import { isCronAuthorized } from '@/lib/cron-auth'
 import { todayInBrazil } from '@/lib/cycle/cycle-api'
 import { CYCLE_REMINDER_PAYLOAD, isPushConfigured, sendPush } from '@/lib/push/web-push-server'
 
 import { PushSubscriptionService } from '@/services/push-subscription-service'
-
-/** O Vercel Cron manda `Authorization: Bearer <CRON_SECRET>`. */
-function isAuthorized(request: NextRequest) {
-  const secret = process.env.CRON_SECRET
-  const header = request.headers.get('authorization')
-  if (!secret || !header) return false
-
-  const expected = Buffer.from(`Bearer ${secret}`)
-  const received = Buffer.from(header)
-  return expected.length === received.length && timingSafeEqual(expected, received)
-}
 
 /**
  * Lembrete da noite (21h em Brasília, ver `vercel.json`): avisa só os aparelhos de quem ainda não
  * tem a observação de hoje no gráfico. Remove inscrições que o serviço de push deu como expiradas.
  */
 export async function GET(request: NextRequest) {
-  if (!isAuthorized(request)) {
+  if (!isCronAuthorized(request)) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
   }
   if (!isPushConfigured()) {

@@ -123,5 +123,5 @@ export function usePushSubscription() {
     onError: (error: Error) => toast.error(error.message),
   })
 
-  return { status, enable, disable, test }
+  return { status, endpoint: subscription?.endpoint ?? null, enable, disable, test }
 }

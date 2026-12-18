@@ -4,6 +4,10 @@ import { budgetsTable } from './budget-schema'
 import { cycleChartsTable } from './cycle-chart-schema'
 import { cycleObservationsTable } from './cycle-observation-schema'
 import { cyclesTable } from './cycle-schema'
+import { plannerAttachmentsTable } from './planner-attachment-schema'
+import { plannerFoldersTable } from './planner-folder-schema'
+import { plannerNotesTable } from './planner-note-schema'
+import { plannerTasksTable } from './planner-task-schema'
 import { pushSubscriptionsTable } from './push-subscription-schema'
 import { reserveMovementsTable } from './reserve-movement-schema'
 import { reservesTable } from './reserve-schema'
@@ -125,5 +129,51 @@ export const pushSubscriptionsRelations = relations(pushSubscriptionsTable, ({ o
   user: one(usersTable, {
     fields: [pushSubscriptionsTable.userId],
     references: [usersTable.id],
+  }),
+}))
+
+// Relacionamentos do módulo Planner
+export const plannerFoldersRelations = relations(plannerFoldersTable, ({ one, many }) => ({
+  space: one(spacesTable, {
+    fields: [plannerFoldersTable.spaceId],
+    references: [spacesTable.id],
+  }),
+  parent: one(plannerFoldersTable, {
+    fields: [plannerFoldersTable.parentId],
+    references: [plannerFoldersTable.id],
+    relationName: 'plannerFolderParent',
+  }),
+  children: many(plannerFoldersTable, { relationName: 'plannerFolderParent' }),
+  notes: many(plannerNotesTable),
+  tasks: many(plannerTasksTable),
+}))
+
+export const plannerNotesRelations = relations(plannerNotesTable, ({ one, many }) => ({
+  space: one(spacesTable, {
+    fields: [plannerNotesTable.spaceId],
+    references: [spacesTable.id],
+  }),
+  folder: one(plannerFoldersTable, {
+    fields: [plannerNotesTable.folderId],
+    references: [plannerFoldersTable.id],
+  }),
+  attachments: many(plannerAttachmentsTable),
+}))
+
+export const plannerTasksRelations = relations(plannerTasksTable, ({ one }) => ({
+  space: one(spacesTable, {
+    fields: [plannerTasksTable.spaceId],
+    references: [spacesTable.id],
+  }),
+  folder: one(plannerFoldersTable, {
+    fields: [plannerTasksTable.folderId],
+    references: [plannerFoldersTable.id],
+  }),
+}))
+
+export const plannerAttachmentsRelations = relations(plannerAttachmentsTable, ({ one }) => ({
+  note: one(plannerNotesTable, {
+    fields: [plannerAttachmentsTable.noteId],
+    references: [plannerNotesTable.id],
   }),
 }))

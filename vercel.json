@@ -4,6 +4,10 @@
     {
       "path": "/api/cron/cycle-reminder",
       "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/planner-digest",
+      "schedule": "0 11 * * *"
     }
   ]
 }

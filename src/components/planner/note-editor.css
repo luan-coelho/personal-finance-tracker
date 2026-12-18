@@ -1,0 +1,144 @@
+/*
+ * Conteúdo do editor de notas do Planner (Tiptap/ProseMirror). O preflight do Tailwind zera
+ * listas, títulos e margens; aqui eles voltam no ritmo do Radar (14/20, títulos 600).
+ */
+.planner-editor .tiptap {
+  min-height: 40vh;
+  outline: none;
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.planner-editor .tiptap > * + * {
+  margin-top: 0.6em;
+}
+
+.planner-editor .tiptap h2 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  margin-top: 1.2em;
+}
+
+.planner-editor .tiptap h3 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  margin-top: 1em;
+}
+
+.planner-editor .tiptap ul,
+.planner-editor .tiptap ol {
+  padding-left: 1.5rem;
+}
+
+.planner-editor .tiptap ul {
+  list-style: disc;
+}
+
+.planner-editor .tiptap ol {
+  list-style: decimal;
+}
+
+.planner-editor .tiptap li > p {
+  margin: 0;
+}
+
+.planner-editor .tiptap ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+.planner-editor .tiptap ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.planner-editor .tiptap ul[data-type='taskList'] li > label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  margin-top: 4px;
+  user-select: none;
+}
+
+.planner-editor .tiptap ul[data-type='taskList'] li > label input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.planner-editor .tiptap ul[data-type='taskList'] li > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.planner-editor .tiptap ul[data-type='taskList'] li[data-checked='true'] > div {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.planner-editor .tiptap blockquote {
+  border-left: 3px solid var(--border-strong);
+  padding-left: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.planner-editor .tiptap code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+
+.planner-editor .tiptap pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  background: var(--muted);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+}
+
+.planner-editor .tiptap pre code {
+  background: none;
+  padding: 0;
+}
+
+.planner-editor .tiptap hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25em 0;
+}
+
+.planner-editor .tiptap a {
+  color: var(--primary-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.planner-editor .tiptap img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.planner-editor .tiptap img.ProseMirror-selectednode {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.planner-editor .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}

@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { usersTable } from './user-schema'
 
-/** Inscrição de Web Push de um aparelho. Usada pelo lembrete diário do módulo Ciclo. */
+/** Inscrição de Web Push de um aparelho. Usada pelo lembrete do Ciclo e pelo resumo do Planner. */
 export const pushSubscriptionsTable = pgTable('push_subscriptions', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id')
@@ -15,6 +15,8 @@ export const pushSubscriptionsTable = pgTable('push_subscriptions', {
   userAgent: text('user_agent'),
   /** Recebe o lembrete da noite para anotar a observação do dia. */
   cycleReminder: boolean('cycle_reminder').notNull().default(true),
+  /** Recebe de manhã o resumo das tarefas do dia e das atrasadas do Planner. */
+  plannerDigest: boolean('planner_digest').notNull().default(true),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at'),
 })
@@ -35,4 +37,11 @@ export const pushEndpointSchema = z.object({
   endpoint: z.url('Endpoint inválido').max(2048),
 })
 
+/** Corpo de `POST /api/push-subscriptions/preferences`: lê e, se vier, muda as preferências do aparelho. */
+export const pushPreferencesSchema = z.object({
+  endpoint: z.url('Endpoint inválido').max(2048),
+  plannerDigest: z.boolean().optional(),
+})
+
 export type SavePushSubscriptionValues = z.infer<typeof savePushSubscriptionSchema>
+export type PushPreferencesValues = z.infer<typeof pushPreferencesSchema>

@@ -36,6 +36,15 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
+    title: 'Planner',
+    items: [
+      { label: 'Hoje', href: routes.frontend.admin.planner.index, icon: 'sun', exact: true },
+      { label: 'Próximos', href: routes.frontend.admin.planner.upcoming, icon: 'calendar' },
+      { label: 'Pastas', href: routes.frontend.admin.planner.folders, icon: 'folder' },
+      { label: 'Busca', href: routes.frontend.admin.planner.search, icon: 'search' },
+    ],
+  },
+  {
     title: 'Cadastros',
     items: [
       { label: 'Categorias', href: routes.frontend.admin.categories.index, icon: 'folder-tree' },
@@ -54,14 +63,23 @@ export const navGroups: NavGroup[] = [
 /** Destinos da BottomNav nas telas de finanças (Radar: 3 a 5); o resto fica em "Mais", que abre o drawer. */
 export const primaryNavItems: NavItem[] = navGroups[0].items
 
+function groupItems(title: string) {
+  return navGroups.find(group => group.title === title)?.items ?? []
+}
+
 /** Destinos da BottomNav dentro do módulo Ciclo. */
-export const cycleNavItems: NavItem[] = navGroups[1].items
+export const cycleNavItems: NavItem[] = groupItems('Ciclo')
+
+/** Destinos da BottomNav dentro do módulo Planner. */
+export const plannerNavItems: NavItem[] = groupItems('Planner')
 
 const allNavItems = navGroups.flatMap(group => group.items)
 
-/** A BottomNav acompanha o módulo: no Ciclo mostra os destinos do Ciclo; no resto, os de finanças. */
+/** A BottomNav acompanha o módulo: no Ciclo e no Planner mostra os destinos dele; no resto, os de finanças. */
 export function getBottomNavItems(pathname: string) {
-  return isActivePath(pathname, routes.frontend.admin.cycle.index) ? cycleNavItems : primaryNavItems
+  if (isActivePath(pathname, routes.frontend.admin.cycle.index)) return cycleNavItems
+  if (isActivePath(pathname, routes.frontend.admin.planner.index)) return plannerNavItems
+  return primaryNavItems
 }
 
 export function isActivePath(pathname: string, href: string, exact = false) {
